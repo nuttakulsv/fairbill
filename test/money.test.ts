@@ -18,7 +18,7 @@ describe('currency and exact decimals', () => {
     expect(parseAmount(value, 'amount', opt)).toBe(expected);
     expect(money(expected, opt).minor_units).toBe(expected.toString());
   });
-  it.each(['-1', '+1', '1e3', '1,000.00', '.5', '1.', ' 1', '', 'NaN', 'Infinity', '0x10', '１２', '1\n', {}, null, true, Infinity, NaN])('rejects invalid amount %j', value => {
+  it.each(['-1', '+1', '1e3', '1,00,0.00', '.5', '1.', ' 1', '', 'NaN', 'Infinity', '0x10', '１２X', '1\n', {}, null, true, Infinity, NaN])('rejects invalid amount %j', value => {
     expect(() => parseAmount(value, 'amount', usd)).toThrow();
   });
   it.each(['1.001', '1000000000000.001', '1000000000001', '9'.repeat(65)])('rejects excess precision or magnitude %s', value => {

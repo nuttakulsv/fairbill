@@ -1,3 +1,8 @@
 name = "fairbill"
 main = "src/index.ts"
 compatibility_date = "2026-12-12"
+
+[[ratelimits]]
+name = "RATE_LIMITER"
+namespace_id = "1103"
+simple = { limit = 120, period = 60 }

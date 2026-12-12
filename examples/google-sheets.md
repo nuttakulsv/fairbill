@@ -13,15 +13,17 @@ This example creates a formula that returns one row per person.
  * @customfunction
  */
 function FAIRBILL(total, people, currency) {
-  const base = 'https://fairbill.nuttakulsv.workers.dev';
+  const base = 'https://fairbill.nuttakul-sv.workers.dev';
   const query = 'total=' + encodeURIComponent(String(total)) +
     '&people=' + encodeURIComponent(String(people)) +
     '&currency=' + encodeURIComponent(currency || 'USD');
   const response = UrlFetchApp.fetch(base + '/v1/split/equal?' + query, {
     muteHttpExceptions: true
   });
+  const status = response.getResponseCode();
+  if (status === 429) throw new Error('Too many requests. Retry in one minute.');
+  if (status !== 200) throw new Error('FairBill returned HTTP ' + status);
   const data = JSON.parse(response.getContentText());
-  if (response.getResponseCode() !== 200) throw new Error(data.error.message);
   return [['Person', 'Amount', 'Formatted']].concat(
     data.shares.map(s => [s.person, s.amount, s.formatted])
   );

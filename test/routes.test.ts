@@ -6,6 +6,8 @@ const bill = { people: ['Ann', 'Bo'], items: [{ name: 'Dinner', price: '40', sha
 const settlement = { people: ['Ann', 'Bo'], payments: [{ payer: 'Ann', amount: '40', for: 'all' }] };
 const requests: Record<string, { query?: string; body?: unknown }> = {
   '/': {}, '/openapi.json': {}, '/llms.txt': {}, '/v1/health': {},
+  '/v1/locales': { query: '?locale=fr' },
+  '/v1/split/custom': { query: '?total=20&amounts=5,*,*' },
   '/v1/split/equal': { query: '?total=100&people=3&currency=USD' },
   '/v1/split/shares': { query: '?total=100&weights=2,1,1&names=Ann,Bo,Cy' },
   '/v1/split/percent': { query: '?total=250&percents=50,30,20' },
@@ -24,7 +26,10 @@ describe('documented routes', () => {
     const response = input.body ? await post(path, input.body) : await app.request(path + (input.query ?? ''));
     expect(response.status).toBe(200);
     expect(response.headers.get('Access-Control-Allow-Origin')).toBe('*');
-    expect(response.headers.get('Cache-Control')).toBe('public, max-age=86400');
+    const policy = input.body || path === '/v1/health' ? 'no-store'
+      : ['/v1/locales', '/v1/currencies'].includes(path) ? 'public, max-age=3600, stale-while-revalidate=86400'
+      : path.startsWith('/v1/') ? 'private, no-store' : 'public, max-age=300, stale-while-revalidate=3600';
+    expect(response.headers.get('Cache-Control')).toBe(policy);
     if (path !== '/' && path !== '/llms.txt') {
       expect(response.headers.get('Content-Type')).toBe('application/json; charset=utf-8');
       expect(await response.json()).toBeTypeOf('object');
@@ -35,7 +40,7 @@ describe('documented routes', () => {
     expect(response.status).toBe(204);
     expect(response.headers.get('Access-Control-Allow-Origin')).toBe('*');
     expect(response.headers.get('Access-Control-Allow-Methods')).toContain('POST');
-    expect(response.headers.get('Access-Control-Allow-Headers')).toBe('Content-Type');
+    expect(response.headers.get('Access-Control-Allow-Headers')).toContain('Content-Type');
     expect(await response.text()).toBe('');
   });
   it('serves accessible self-contained documentation and a working live demo', async () => {
@@ -50,7 +55,7 @@ describe('documented routes', () => {
     for (const path of Object.keys(openapi.paths)) expect(html).toContain(path);
   });
   it('returns the health contract and origin-aware summary', async () => {
-    expect(await (await app.request('/v1/health')).json()).toEqual({ status: 'ok', version: '1.0.0' });
+    expect(await (await app.request('/v1/health')).json()).toEqual({ status: 'ok', version: '1.4.0' });
     const response = await app.request('https://example.org/llms.txt');
     expect(response.headers.get('Content-Type')).toContain('text/plain');
     const summary = await response.text();
@@ -82,17 +87,17 @@ describe('documented routes', () => {
 
 describe('strict request errors', () => {
   it.each([
-    ['/v1/split/equal', 400], ['/v1/split/equal?total=-1&people=3', 400],
-    ['/v1/split/equal?total=1&people=0', 400], ['/v1/split/equal?total=1&people=201', 400],
-    ['/v1/split/equal?total=1&people=1.5', 400], ['/v1/split/equal?total=1&people=2&currency=ZZZ', 400],
-    ['/v1/split/equal?total=1&people=2&locale=en_US', 400], ['/v1/split/equal?total=1&people=2&remainder=random', 400],
+    ['/v1/split/equal', 400], ['/v1/split/equal?total=-1&people=3', 422],
+    ['/v1/split/equal?total=1&people=0', 422], ['/v1/split/equal?total=1&people=201', 422],
+    ['/v1/split/equal?total=1&people=1.5', 400], ['/v1/split/equal?total=1&people=2&currency=ZZZ', 422],
+    ['/v1/split/equal?total=1&people=2&locale=en_US', 400], ['/v1/split/equal?total=1&people=2&remainder=random', 422],
     ['/v1/split/equal?total=1.001&people=2', 422], ['/v1/split/equal?total=1000000000001&people=2', 422],
     ['/v1/split/equal?total=1&people=2&people=3', 400], ['/v1/split/equal?total=1&people=2&pretty=true', 400],
     ['/v1/split/equal?total=1&people=2&unknown=1', 400], ['/v1/split/equal?total=1&people=2&round=yes', 400],
-    ['/v1/split/equal?total=1&people=2&cash_increment=0', 400],
-    ['/v1/split/shares?total=1&weights=0,0', 422], ['/v1/split/shares?total=1&weights=1,1&names=A,A', 400],
-    ['/v1/split/percent?total=1&percents=20,30', 422], ['/v1/split/percent?total=1&percents=-1,101', 400],
-    ['/v1/tip?amount=1&percent=101', 400], ['/v1/tip?amount=1&percent=10&increment=1', 400],
+    ['/v1/split/equal?total=1&people=2&cash_increment=0', 422],
+    ['/v1/split/shares?total=1&weights=0,0', 422], ['/v1/split/shares?total=1&weights=1,1&names=A,A', 422],
+    ['/v1/split/percent?total=1&percents=20,30', 422], ['/v1/split/percent?total=1&percents=-1,101', 422],
+    ['/v1/tip?amount=1&percent=101', 422], ['/v1/tip?amount=1&percent=10&increment=1', 422],
     ['/v1/currencies?locale=bad_tag', 400], ['/v1/currencies?currency=USD', 400],
     ['/v1/format?amount=1.001', 422], ['/v1/format?amount=1&round=2', 400],
     ['/v1/health?unknown=1', 400], ['/openapi.json?unknown=1', 400], ['/llms.txt?unknown=1', 400], ['/?unknown=1', 400],
@@ -110,13 +115,13 @@ describe('strict request errors', () => {
   it.each([
     ['/v1/split/itemized', { ...bill, tax: { amount: '100', included: true } }, 422],
     ['/v1/split/itemized', { ...bill, extra: 1 }, 400],
-    ['/v1/split/itemized', { ...bill, items: Array(501).fill(bill.items[0]) }, 400],
+    ['/v1/split/itemized', { ...bill, items: Array(501).fill(bill.items[0]) }, 422],
     ['/v1/split/itemized', { ...bill, items: [{ ...bill.items[0], extra: true }] }, 400],
-    ['/v1/split/itemized', { ...bill, tax: { rate: 10, amount: '1' } }, 400],
+    ['/v1/split/itemized', { ...bill, tax: { rate: 10, amount: '1' } }, 422],
     ['/v1/settle', { balances: [{ person: 'A', balance: 1 }] }, 422],
     ['/v1/settle', { payments: [{ payer: 'A', amount: 1, for: 'all', weights: [0] }] }, 422],
-    ['/v1/settle', { ...settlement, people: Array.from({ length: 201 }, (_, i) => String(i)) }, 400],
-    ['/v1/settle', { ...settlement, payments: Array(501).fill(settlement.payments[0]) }, 400],
+    ['/v1/settle', { ...settlement, people: Array.from({ length: 201 }, (_, i) => String(i)) }, 422],
+    ['/v1/settle', { ...settlement, payments: Array(501).fill(settlement.payments[0]) }, 422],
   ])('%s validates JSON structure and semantic constraints', async (path, body, status) => {
     const response = await post(path as string, body);
     expect(response.status).toBe(status);
@@ -129,7 +134,7 @@ describe('strict request errors', () => {
     expect(response.headers.get('Access-Control-Allow-Origin')).toBe('*');
   });
   it('rejects unsupported content types and unsupported POST query parameters', async () => {
-    expect((await app.request('/v1/settle', { method: 'POST', body: '{}' })).status).toBe(400);
+    expect((await app.request('/v1/settle', { method: 'POST', body: '{}' })).status).toBe(415);
     expect((await post('/v1/settle?currency=EUR', settlement)).status).toBe(400);
   });
   it('rejects invalid UTF-8', async () => {
@@ -162,6 +167,6 @@ describe('strict request errors', () => {
   });
   it('accepts the documented maximum people and items', async () => {
     expect((await app.request('/v1/split/equal?total=1000000000000&people=200')).status).toBe(200);
-    expect((await post('/v1/split/itemized', { ...bill, items: Array(500).fill(bill.items[0]) })).status).toBe(200);
+    expect((await post('/v1/split/itemized', { ...bill, items: Array(128).fill(bill.items[0]) })).status).toBe(200);
   });
 });

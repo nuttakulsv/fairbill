@@ -1,4 +1,5 @@
-import { boundedTotal, money, roundRatio, type Options } from './money.ts';
+import type { Person } from './people.ts';
+import { boundedTotal, metadata, money, roundRatio, type Options } from './money.ts';
 import { fail } from './validation.ts';
 
 function priority(count: number, opt: Options): number[] {
@@ -18,11 +19,9 @@ function priority(count: number, opt: Options): number[] {
 
 export function allocate(total: bigint, weights: bigint[], opt: Options): { amounts: bigint[]; extras: boolean[] } {
   if (total < 0n || weights.length === 0 || weights.some(w => w < 0n)) throw new Error('Invalid allocation.');
+  if (total === 0n) return { amounts: weights.map(() => 0n), extras: weights.map(() => false) };
   const sum = weights.reduce((a, b) => a + b, 0n);
-  if (sum === 0n) {
-    if (total !== 0n) fail('At least one weight must be positive.', 'weights', 'ZERO_WEIGHTS', 422);
-    return { amounts: weights.map(() => 0n), extras: weights.map(() => false) };
-  }
+  if (sum === 0n) fail('At least one weight must be positive.', 'weights', 'ZERO_WEIGHTS', 422);
   const amounts = weights.map(w => total * w / sum);
   const remainders = weights.map(w => total * w % sum);
   const ranks: number[] = [];
@@ -42,13 +41,13 @@ export function cashRound(amounts: bigint[], opt: Options): { amounts: bigint[];
   return { amounts: rounded, adjustments: rounded.map((a, i) => a - amounts[i]), difference: total - original, total };
 }
 
-export function splitResult(total: bigint, weights: bigint[], people: string[], opt: Options) {
+export function splitResult(total: bigint, weights: bigint[], people: (string | Person)[], opt: Options) {
   const allocation = allocate(total, weights, opt);
   const cash = cashRound(allocation.amounts, opt);
   return {
-    currency: opt.currency, locale: opt.locale, original_total: money(total, opt), total: money(cash.total, opt),
+    currency: opt.currency, ...metadata(opt), original_total: money(total, opt), total: money(cash.total, opt),
     rounding_difference: money(cash.difference, opt),
-    shares: people.map((person, i) => ({ person, ...money(cash.amounts[i], opt), extra_minor_unit: allocation.extras[i], cash_adjustment: money(cash.adjustments[i], opt) })),
+    shares: people.map((person, i) => ({ ...(typeof person === 'string' ? { person } : person), ...money(cash.amounts[i], opt), extra_minor_unit: allocation.extras[i], cash_adjustment: money(cash.adjustments[i], opt) })),
     sums_match: cash.amounts.reduce((a, b) => a + b, 0n) === cash.total,
   };
 }
