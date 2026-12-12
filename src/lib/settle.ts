@@ -141,7 +141,7 @@ export function settle(input: Record<string, unknown>) {
         continue;
       }
       // Normalize ratios so 1:2 and 2:4 share a pool even if the recipients are reordered.
-      const divisor = weights.reduce(gcd);
+      const divisor = weights.reduce((a, b) => gcd(a, b), 0n);
       const entries = recipients.map((person, i) => ({ index: indices.get(person)!, weight: weights[i] / divisor }))
         .filter(entry => entry.weight > 0n).sort((a, b) => a.index - b.index);
       const key = entries.map(e => e.index + ':' + e.weight).join(',');

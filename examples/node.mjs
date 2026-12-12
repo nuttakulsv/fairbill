@@ -1,3 +1,4 @@
+const clean = value => String(value).replace(/[\r\n\u2028\u2029]+/g, ' ');
 const base = process.env.FAIRBILL_BASE_URL ?? 'https://fairbill.nuttakul-sv.workers.dev';
 const url = new URL('/v1/split/shares', base);
 url.search = new URLSearchParams({ total: '100', weights: '2,1,1', names: 'Ann,Bo,Cy', currency: 'USD' });
@@ -10,9 +11,9 @@ try {
   }
   const data = await response.json();
   if (!response.ok) throw new Error(data.error.message);
-  for (const share of data.shares) console.log(`${share.person}: ${share.formatted}`);
+  for (const share of data.shares) console.log(clean(`${share.person}: ${share.formatted}`));
   console.log(JSON.stringify(data, null, 2));
 } catch (error) {
-  console.error(error.message);
+  console.error(clean(error.message));
   process.exitCode = 1;
 }
