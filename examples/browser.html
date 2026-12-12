@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FairBill browser example</title>
+<body>
+<h1>Split a bill</h1>
+<form id="form">
+  <p><label for="base">API base URL</label> <input id="base" type="url" value="https://fairbill.nuttakulsv.workers.dev" required></p>
+  <p><label for="total">Total in USD</label> <input id="total" value="100" inputmode="decimal" required></p>
+  <p><label for="people">People</label> <input id="people" type="number" min="1" max="200" value="3" required></p>
+  <button>Calculate</button>
+</form>
+<p id="answer" role="status" aria-live="polite"></p>
+<pre id="json" style="white-space:pre-wrap;overflow-wrap:anywhere"></pre>
+<script>
+document.getElementById('form').addEventListener('submit', async event => {
+  event.preventDefault();
+  const answer = document.getElementById('answer');
+  try {
+    const url = new URL('/v1/split/equal', document.getElementById('base').value);
+    url.search = new URLSearchParams({ total: document.getElementById('total').value, people: document.getElementById('people').value, currency: 'USD' });
+    const response = await fetch(url);
+    const data = await response.json();
+    document.getElementById('json').textContent = JSON.stringify(data, null, 2);
+    answer.textContent = response.ok ? data.shares.map(s => s.person + ': ' + s.formatted).join('; ') : data.error.message;
+  } catch { answer.textContent = 'Could not connect to the API.'; }
+});
+</script>
+</body>
+</html>
