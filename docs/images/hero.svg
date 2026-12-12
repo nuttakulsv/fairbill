@@ -1,0 +1,213 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 640" width="1280" height="640"
+     role="img" aria-labelledby="hero-title hero-description" font-family='-apple-system, "Segoe UI", Roboto, "Noto Sans", "Noto Sans Thai", "Noto Sans JP", Arial, sans-serif' fill="#1c1c42">
+  <title id="hero-title">FairBill · Split the bill down to the last cent</title>
+  <desc id="hero-description">FairBill splits a $100.00 dinner into $33.34 for Mia and $33.33 each for Leo and Zoe. The GET example shows the matching JSON, with yen and euro splits below. In Tokyo, ￥3,200 splits into ￥1,067, ￥1,067 and ￥1,066. In Berlin, 100,00 € splits into 33,34 €, 33,33 € and 33,33 €.</desc>
+  <defs>
+    <g id="mia">
+      <circle r="40" fill="#ffd6bc"/>
+      <path fill="#38243b" d="M-27 16C-30 3-26-26-9-29 14-37 26-20 27-1L29 21Q3 32-28 21Z"/>
+      <path fill="#5145cf" d="M-30 26Q-24 14-5 14H5Q24 14 30 26A40 40 0 0 1-30 26"/>
+      <path fill="#e8956c" d="M-7 8H7V18Q0 27-7 18Z"/>
+      <path fill="#ffb288" d="M-17-8Q-9-10-6-21 1-11 17-9V-2Q17 13 1 15-16 14-17-2Z"/>
+      <path fill="none" stroke="#38243b" stroke-width="3" stroke-linecap="round" d="M-8-3v2M7-3v2M-4 6Q0 10 4 6"/>
+      <path fill="none" stroke="#c4604b" stroke-width="2" stroke-linecap="round" d="M-13 3h3M10 3h3"/>
+      <g fill="#ffcc55"><circle cx="-19" cy="5" r="3"/><circle cx="19" cy="5" r="3"/></g>
+      <path fill="none" stroke="#aca6ff" stroke-width="3" d="M-13 16Q0 34 13 16"/>
+    </g>
+    <g id="leo">
+      <circle r="40" fill="#a8e8dc"/>
+      <path fill="#126b67" d="M-30 26Q-24 14-5 14H5Q24 14 30 26A40 40 0 0 1-30 26"/>
+      <path fill="#8a4737" d="M-7 8H7V18Q0 26-7 18Z"/>
+      <g fill="#b96643">
+        <circle cx="-18" cy="-2" r="5"/><circle cx="18" cy="-2" r="5"/>
+        <path d="M-18-17H18V-4Q18 14 0 16-18 15-18-4Z"/>
+      </g>
+      <g fill="#272135">
+        <circle cx="-16" cy="-15" r="8"/><circle cx="-10" cy="-23" r="9"/>
+        <circle cx="1" cy="-25" r="10"/><circle cx="13" cy="-21" r="9"/><circle cx="17" cy="-14" r="6"/>
+        <path d="M-18-5Q-12 8-5 8L0 6 5 8Q14 8 18-5 18 16 0 17-17 16-18-5"/>
+      </g>
+      <g fill="none" stroke="#261f38" stroke-width="2.3">
+        <circle cx="-8" cy="-4" r="6.5"/><circle cx="8" cy="-4" r="6.5"/><path d="M-2-5h4"/>
+        <path stroke-linecap="round" d="M-8-5v2M8-5v2"/>
+      </g>
+      <path fill="none" stroke="#ffebdc" stroke-width="2.3" stroke-linecap="round" d="M-3 9Q0 12 3 9"/>
+      <path fill="#effaf5" d="M-10 14 0 22-9 26-15 17ZM10 14 0 22 9 26 15 17Z"/>
+    </g>
+    <g id="zoe">
+      <circle r="40" fill="#ffe09b"/>
+      <circle cx="10" cy="-26" r="11" fill="#782d38"/>
+      <path fill="none" stroke="#5145cf" stroke-width="5" d="M-1-28 15-22"/>
+      <path fill="#953947" d="M-22-2Q-26-23-5-26 17-29 22-11L21 4-21 5Z"/>
+      <path fill="#c24351" d="M-30 26Q-24 14-5 14H5Q24 14 30 26A40 40 0 0 1-30 26"/>
+      <path fill="#eb9978" d="M-7 9H7V18Q0 26-7 18Z"/>
+      <g fill="#ffca9f">
+        <circle cx="-18" cy="-1" r="5"/><circle cx="18" cy="-1" r="5"/>
+        <path d="M-17-8Q-9-8 1-18 4-10 17-8V-1C17 20-17 20-17-1Z"/>
+      </g>
+      <path fill="none" stroke="#442334" stroke-width="2.6" stroke-linecap="round" d="M-11-2q3-4 6 0M5-2q3-4 6 0M-4 5Q0 10 4 5"/>
+      <g fill="#dc805d"><circle cx="-11" cy="3" r="1.5"/><circle cx="11" cy="3" r="1.5"/></g>
+      <path fill="none" stroke="#fff0da" stroke-width="3" d="M-13 16Q0 35 13 16M-24 29h48"/>
+    </g>
+    <g id="pizza">
+      <circle cy="5" r="84" fill="#c8c5e7"/>
+      <circle r="84" fill="#fff" stroke="#d8daf1" stroke-width="2"/>
+      <circle r="75" fill="#efecff" stroke="#b6b6e7" stroke-width="2"/>
+      <path fill="#c16a27" d="M-65-5Q-64-38-37-54C-5-74 40-62 56-33 75-3 60 35 39 52 6 78-41 63-57 34Q-69 15-65-5"/>
+      <circle cy="-3" r="63" fill="#f1a44d"/>
+      <path fill="#d84a31" d="M-54-8C-49-32-35-57-5-56 18-59 48-41 52-18Q65 15 36 38C-4 74-60 35-54-8"/>
+      <path fill="#ffdb80" d="M-44-21Q-32-44-14-48L2-46 14-49Q45-40 48-11L45 4 48 13 34 25Q28 45 4 44L-6 48C-28 41-47 34-46 13L-52 4-44-5Z"/>
+      <g fill="#fff1be">
+        <ellipse cx="-27" cy="-12" rx="15" ry="13"/><circle cx="12" cy="-24" r="16"/>
+        <ellipse cx="14" cy="13" rx="16" ry="18"/><circle cx="-22" cy="30" r="9"/>
+      </g>
+      <path d="M-62-13 61 9M-22-61 22 56M40-50-41 46" fill="none" stroke="#cb752e" stroke-width="2.2"/>
+      <g fill="#e64731" stroke="#c33527" stroke-width="1.5">
+        <circle cx="-26" cy="-29" r="10"/><circle cx="8" cy="-36" r="10"/>
+        <circle cx="32" cy="-10" r="11"/><circle cx="26" cy="25" r="10"/>
+        <circle cx="-4" cy="27" r="11"/><circle cx="-33" cy="9" r="11"/>
+      </g>
+      <path fill="none" stroke="#ff9a5e" stroke-width="3" stroke-linecap="round" d="M-32-30l3-4M2-37l4-5M26-14l4-3M20 23l3-4M-10 25l4-5M-40 8l4-5"/>
+      <g fill="#218360">
+        <path d="M-14-11q-18-17-27-3 13 13 27 3M-12-12q10-11 0-21-10 11 0 21"/>
+        <path d="M15 12Q-6-1 0 17q8 4 15-5M-23 24Q-36 21-33 37q11-1 10-13M23-22q12 2 14-11-12-2-14 11"/>
+      </g>
+      <path stroke="#9b5026" stroke-linecap="round" stroke-width="3" fill="none" d="M-52-28l3-4M-35-50l1-1M-4-61l5 1M33-52l2 2M53-27l2 4M58 7v2M43 37l-3 4M0 55h-5M-50 27l-2-4M-59 4V1"/>
+    </g>
+    <g id="lemonade">
+      <circle cx="3" cy="5" r="53" fill="#c5c1ed"/>
+      <circle r="53" fill="#fff" stroke="#b4bbe2" stroke-width="2"/>
+      <circle r="46" fill="#f9b43e" stroke="#f7d275" stroke-width="3"/>
+      <circle cy="3" r="41" fill="#ffda70"/>
+      <g fill="#fff7cf" stroke="#f8c956" stroke-width="2">
+        <rect x="-31" y="-15" width="24" height="25" rx="5" transform="rotate(-24)"/>
+        <rect x="-6" y="8" width="27" height="25" rx="5" transform="rotate(14)"/>
+        <rect x="9" y="-29" width="24" height="25" rx="5" transform="rotate(19)"/>
+      </g>
+      <g fill="none" stroke-linecap="round">
+        <path stroke="#fff" stroke-width="10" d="M4 4 38-54 62-63"/>
+        <path stroke="#ec6659" stroke-width="7" stroke-dasharray="6 7" d="M4 4 38-54 62-63"/>
+      </g>
+      <path fill="#288662" d="M-8 8Q-16-20-29-9-28 6-8 8M-7 8Q10-17-9-19-18-6-7 8"/>
+      <path fill="#fffbea" stroke="#eea538" stroke-width="3" d="M23-3A30 30 0 0 1 6 52Z"/>
+      <path fill="#ffcc45" d="M27 4Q36 8 39 19L24 23ZM40 23Q40 32 33 40L24 27ZM30 42Q23 49 13 46L21 29Z"/>
+    </g>
+  </defs>
+
+  <rect x="1" y="1" width="1278" height="638" rx="32" fill="#f4f4ff" stroke="#dcdcf5" stroke-width="2"/>
+  <g id="brand">
+    <rect x="47" y="34" width="58" height="58" rx="17" fill="#4338ca"/>
+    <path fill="#fff" d="M62 47h30v8H71v6h16v8H71v11h-9Z"/>
+    <circle cx="88" cy="76" r="4" fill="#fff"/>
+    <text x="120" y="83" font-size="55" font-weight="750" letter-spacing="-2">FairBill</text>
+    <text x="47" y="132" font-size="30" font-weight="550" letter-spacing="-.6">Split the bill. Every cent adds up.</text>
+  </g>
+
+  <g id="dinner-table">
+    <ellipse cx="306" cy="260" rx="262" ry="84" fill="#e6e5ff"/>
+    <g transform="translate(465 255) rotate(15)">
+      <rect x="-45" y="-71" width="105" height="146" rx="5" fill="#c4bff7"/>
+      <path fill="#d7d4ff" d="M-45-71H57L-17 75H-45Z"/>
+      <path d="M-37-71V75M-30-71V75M-45 61H60M-45 67H60" fill="none" stroke="#9389ea" stroke-width="3"/>
+    </g>
+    <use href="#pizza" transform="translate(134 247) rotate(-12)"/>
+    <use href="#lemonade" transform="translate(486 240) rotate(5)"/>
+    <g fill="#2f916d">
+      <path d="M76 326q-19-19-30 0 14 17 30 0M78 328q15 3 11 21-19-1-11-21"/>
+      <path d="M533 310q21-23 32-6-11 16-32 6M532 313q-3 18 14 21 2-16-14-21"/>
+    </g>
+    <g fill="none" stroke="#7568e0" stroke-width="3" stroke-linecap="round">
+      <path d="M50 175h18m-9-9v18M549 265h15m-7-8v16"/>
+      <path d="M304 328v41M304 349H144q-25 0-25 24M304 349h160q25 0 25 24"/>
+    </g>
+    <circle cx="304" cy="349" r="6" fill="#4338ca"/>
+    <g id="receipt" transform="translate(181 162)">
+      <rect x="4" y="6" width="246" height="166" rx="10" fill="#c0bde4"/>
+      <path d="M0 8Q0 0 8 0H238Q246 0 246 8V168l-12-7-11 7-11-7-11 7-11-7-11 7-11-7-11 7-11-7-11 7-12-7-12 7-11-7-11 7-11-7-11 7-11-7-11 7-11-7-11 7-11-7-11 7Z"
+            fill="#fff" stroke="#d0cfee" stroke-width="2"/>
+      <text x="123" y="39" text-anchor="middle" font-size="21" font-weight="600">Dinner for three</text>
+      <path d="M19 55H227" fill="none" stroke="#bdbcd6" stroke-width="2" stroke-dasharray="6 5"/>
+      <text x="123" y="105" text-anchor="middle" font-size="45" font-weight="750" fill="#4338ca" letter-spacing="-1">$100.00</text>
+      <path fill="none" stroke="#48446c" stroke-width="3" d="M49 123v17m6 0v-17m10 0v17m5 0v-17m6 0v17m11 0v-17m9 0v17m5 0v-17m5 0v17m10 0v-17m7 0v17m5 0v-17m11 0v17m5 0v-17m10 0v17m9 0v-17m6 0v17m12 0v-17m9 0v17m6 0v-17"/>
+      <path fill="none" stroke="#48446c" stroke-width="5" d="M60 123v17m21 0v-17m30 0v17m22 0v-17m16 0v17m26 0v-17"/>
+    </g>
+  </g>
+
+  <g id="friends" text-anchor="middle">
+    <g transform="translate(119 406)">
+      <circle r="44" fill="#fff"/>
+      <use href="#mia"/>
+      <text y="69" font-size="21" font-weight="600">Mia</text>
+      <text y="102" fill="#4338ca" font-size="31" font-weight="750">$33.34</text>
+    </g>
+    <g transform="translate(304 406)">
+      <circle r="44" fill="#fff"/>
+      <use href="#leo"/>
+      <text y="69" font-size="21" font-weight="600">Leo</text>
+      <text y="102" fill="#4338ca" font-size="31" font-weight="750">$33.33</text>
+    </g>
+    <g transform="translate(489 406)">
+      <circle r="44" fill="#fff"/>
+      <use href="#zoe"/>
+      <text y="69" font-size="21" font-weight="600">Zoe</text>
+      <text y="102" fill="#4338ca" font-size="31" font-weight="750">$33.33</text>
+    </g>
+    <path d="M204 496h16m-8-8v16M389 496h16m-8-8v16" stroke="#6d689b" stroke-width="3" stroke-linecap="round"/>
+  </g>
+
+  <g id="api-example" transform="translate(605 32)">
+    <rect y="6" width="641" height="486" rx="24" fill="#cdcbea"/>
+    <rect width="641" height="486" rx="24" fill="#171932"/>
+    <path d="M24 0H617Q641 0 641 24V166H0V24Q0 0 24 0" fill="#242643"/>
+    <g id="request">
+      <rect x="29" y="23" width="74" height="33" rx="9" fill="#aaefe1"/>
+      <text x="66" y="46" font-size="19" font-weight="750" text-anchor="middle" fill="#16393c">GET</text>
+      <text x="118" y="47" font-size="22" font-weight="600" fill="#fff">Request</text>
+      <g fill="none" stroke="#b8b7e4" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+        <path d="m570 32 9 8-9 8m16 0h17"/>
+      </g>
+      <text id="request-url" font-family='ui-monospace, "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace' font-size="19" fill="#eff0ff"><tspan x="30" y="86">https://fairbill.nuttakul-sv.workers.dev</tspan><tspan x="30" y="114" fill="#c1bcff">/v1/split/equal?total=100&amp;people=3</tspan><tspan x="30" y="142" fill="#c1bcff">&amp;currency=USD&amp;names=Mia,Leo,Zoe</tspan></text>
+    </g>
+    <g id="response">
+      <path d="M0 166H641" stroke="#454967" stroke-width="2"/>
+      <rect x="29" y="187" width="74" height="33" rx="9" fill="#cfcaff"/>
+      <text x="66" y="210" text-anchor="middle" font-size="19" font-weight="750" fill="#282355">200</text>
+      <text x="118" y="211" font-size="22" font-weight="600" fill="#fff">Response</text>
+      <text x="610" y="210" font-size="17" text-anchor="end" fill="#c3c5e1">Selected fields</text>
+      <g id="response-json" font-family='ui-monospace, "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace' font-size="19.5" fill="#f1f1fe">
+        <text x="30" y="252">{</text>
+        <text x="54" y="278"><tspan fill="#c6c3ff">"total"</tspan>: {<tspan fill="#c6c3ff">"formatted"</tspan>: <tspan fill="#94ebd2">"$100.00"</tspan>},</text>
+        <text x="54" y="304"><tspan fill="#c6c3ff">"shares"</tspan>: [</text>
+        <text x="78" y="330">{<tspan fill="#c6c3ff">"person"</tspan>: <tspan fill="#94ebd2">"Mia"</tspan>, <tspan fill="#c6c3ff">"formatted"</tspan>: <tspan fill="#94ebd2">"$33.34"</tspan>},</text>
+        <text x="78" y="356">{<tspan fill="#c6c3ff">"person"</tspan>: <tspan fill="#94ebd2">"Leo"</tspan>, <tspan fill="#c6c3ff">"formatted"</tspan>: <tspan fill="#94ebd2">"$33.33"</tspan>},</text>
+        <text x="78" y="382">{<tspan fill="#c6c3ff">"person"</tspan>: <tspan fill="#94ebd2">"Zoe"</tspan>, <tspan fill="#c6c3ff">"formatted"</tspan>: <tspan fill="#94ebd2">"$33.33"</tspan>}</text>
+        <text x="54" y="408">],</text>
+        <text x="54" y="434"><tspan fill="#c6c3ff">"sums_match"</tspan>: <tspan fill="#ffd493">true</tspan></text>
+        <text x="30" y="460">}</text>
+      </g>
+    </g>
+  </g>
+
+  <g id="local-formats">
+    <path d="M38 541H1242M630 561V619" stroke="#cecee9" stroke-width="2"/>
+    <g id="tokyo">
+      <g transform="translate(42 554)" fill="none" stroke="#4338ca" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="29" cy="35" r="29" fill="#dedbff" stroke="none"/>
+        <circle cx="43" cy="23" r="9" fill="#ff8571" stroke="none"/>
+        <path d="M29 5V18M26 16Q24 42 9 60H17Q29 43 41 60H49Q34 42 32 16ZM22 28H36M17 42H41M23 43l11-14m1 14L24 29"/>
+      </g>
+      <text x="117" y="586" font-size="22" font-weight="700">Tokyo</text>
+      <text x="117" y="611" font-size="17" fill="#525274">ja-JP</text>
+      <text x="199" y="596" font-size="21" font-weight="600">￥1,067 + ￥1,067 + ￥1,066 = ￥3,200</text>
+    </g>
+    <g id="berlin">
+      <g transform="translate(658 554)" fill="none" stroke="#4338ca" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="31" cy="35" r="29" fill="#dedbff" stroke="none"/>
+        <path d="M4 58H58M7 24H55L59 32H3ZM10 37V56M18 37V56M27 37V56M35 37V56M44 37V56M52 37V56M8 36H54M8 20H54M26 15H36L40 9M26 15 22 9M31 6V15"/>
+      </g>
+      <text x="736" y="586" font-size="22" font-weight="700">Berlin</text>
+      <text x="736" y="611" font-size="17" fill="#525274">de-DE</text>
+      <text x="826" y="596" font-size="21" font-weight="600">33,34 € + 33,33 € + 33,33 € = 100,00 €</text>
+    </g>
+  </g>
+</svg>

@@ -7,6 +7,8 @@ Split a bill between friends so everyone pays the right amount and the total sti
 [![CI](https://github.com/nuttakulsv/fairbill/actions/workflows/ci.yml/badge.svg)](https://github.com/nuttakulsv/fairbill/actions/workflows/ci.yml)
 [![MIT license](https://img.shields.io/badge/license-MIT-4338ca.svg)](LICENSE)
 
+![FairBill splits a $100.00 dinner into $33.34 for Mia and $33.33 each for Leo and Zoe. The GET example shows the matching JSON, with yen and euro splits below.](docs/images/hero.svg)
+
 [Quick start](#quick-start) · [Endpoints](#endpoint-reference) · [Parameters](#parameters) · [Settlement](#settlement) · [Errors](#errors) · [Limits](#limits--fair-use) · [Privacy](#privacy) · [Versioning policy](#versioning-and-deprecation) · [Run locally](#run-locally) · [Deploy](#deploy)
 
 [live]: https://fairbill.nuttakul-sv.workers.dev
@@ -46,6 +48,12 @@ console.log((await response.json()).shares)
 Import into Postman or Insomnia from [/openapi.json][spec]. For local development, use `http://localhost:8787`.
 
 [health]: https://fairbill.nuttakul-sv.workers.dev/v1/health
+
+### How it works
+
+Mia paid for dinner. Use `POST /v1/split/itemized` to calculate each friend’s share, then `POST /v1/settle` to see who pays Mia back.
+
+![Pizza, salad and lemonade cost $81.00. Tax and tip bring the bill to $100.00. Mia pays the restaurant, then Leo and Zoe each send her $33.33.](docs/images/how-it-works.svg)
 
 ## Why
 
@@ -387,7 +395,7 @@ Application code: MIT. Hono: MIT. This API has no other runtime dependency.
 
 ## Run locally
 
-Node 24 or later is recommended. Dependencies are recorded in package-lock.json.
+Node 24 or later is recommended. Dependencies are recorded in package-lock.json. The illustration tests use Python 3’s standard XML parser.
 
 ```bash
 npm install

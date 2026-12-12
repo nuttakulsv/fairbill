@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+### Docs
+
+- Added README illustrations of a three-way dinner split, local currency formats in Tokyo and Berlin, and the steps from an itemized receipt to repayments.
+
 ## 1.4.0 — 2026-12-12
 
 ### Added
